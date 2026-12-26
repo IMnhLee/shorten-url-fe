@@ -45,6 +45,13 @@ test("forwards path and query", async () => {
   assert.equal(seen.url, "/api/urls?page=0&size=20&sort=createdAt,desc");
 });
 
+// Next.js answers HEAD by calling the exported GET handler.
+test("forwards HEAD without a body", async () => {
+  const res = await GET(new Request(`${FE}/api/urls`, { method: "HEAD" }));
+  assert.equal(res.status, 200);
+  assert.equal(seen.method, "HEAD");
+});
+
 test("forwards method and body, drops Origin", async () => {
   const body = JSON.stringify({ url: "https://example.com" });
   await POST(

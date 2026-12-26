@@ -24,8 +24,8 @@ async function proxy(request: Request): Promise<Response> {
     if (value) headers.set(name, value);
   }
 
-  const body =
-    request.method === "GET" ? undefined : await request.arrayBuffer();
+  const hasBody = request.method !== "GET" && request.method !== "HEAD";
+  const body = hasBody ? await request.arrayBuffer() : undefined;
 
   try {
     const res = await fetch(new URL(pathname + search, backendUrl), {
