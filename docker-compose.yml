@@ -3,12 +3,20 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      args:
-        # NEXT_PUBLIC_* is baked into the client bundle at build time.
-        # Set this in an .env file next to this compose file on the server.
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
     image: shorten-url-fe:latest
     container_name: shorten-url-fe
     restart: unless-stopped
     ports:
       - "127.0.0.1:8081:8081"
+    environment:
+      # Read at runtime by the /api proxy. The hostname is the backend's alias
+      # on the shared network.
+      BACKEND_URL: http://shorten-url-api:8080
+    networks:
+      - shorten-url-net
+
+networks:
+  # Shared with the backend's compose project. Create it once per host:
+  #   docker network create shorten-url-net
+  shorten-url-net:
+    external: true

@@ -17,7 +17,27 @@ Open http://localhost:3000
 
 ## Environment
 
-Create a `.env.local` file if needed (for example, to configure the backend API base URL).
+The browser only calls this app. The server forwards `/api/*` to the backend.
+
+| Variable | Default | Description |
+|---|---|---|
+| `BACKEND_URL` | `http://localhost:8080` | Backend address, read by the server at runtime |
+
+For local development, set it in `.env.local` if the backend runs elsewhere.
+
+## Deploy with Docker
+
+The frontend reaches the backend over a shared Docker network. Create it once per host:
+
+```bash
+docker network create shorten-url-net
+```
+
+Start the backend first, then the frontend:
+
+```bash
+docker compose up --build -d
+```
 
 ## Build
 

@@ -10,11 +10,6 @@ RUN npm ci
 FROM node:20-alpine AS builder
 WORKDIR /app
 
-# NEXT_PUBLIC_* vars are inlined at build time, so they must be
-# passed as build args, not runtime env.
-ARG NEXT_PUBLIC_API_URL
-ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
-
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
