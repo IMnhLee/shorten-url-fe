@@ -17,7 +17,9 @@ Open http://localhost:3000
 
 ## Environment
 
-The browser only calls this app. The server forwards `/api/*` to the backend.
+The browser only calls this app. The server forwards `/api/*` and short links (`/{shortCode}`) to the backend.
+
+For short links to use this app's domain, set the backend's `app.base-url` (`APP_BASE_URL`) to it.
 
 | Variable | Default | Description |
 |---|---|---|
